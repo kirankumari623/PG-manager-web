@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Dark mode is switched by a "dark" class on <html> (next-themes adds it). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colours live here, once. Change them and the whole app follows, in both themes. */
+:root {
+  color-scheme: light;
+  --canvas: #f6f7fb;
+  --surface: #ffffff;
+  --subtle: #eef0f6;
+  --ink: #1b1f2a;
+  --muted: #5f6675;
+  --line: #e1e4ec;
+  --brand: #4f46e5;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8e7fb;
+  --ok: #15803d;
+  --ok-soft: #dcf5e4;
+  --warn: #b45309;
+  --warn-soft: #fdf0d3;
+  --bad: #b91c1c;
+  --bad-soft: #fde4e4;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #0f1117;
+  --surface: #181b24;
+  --subtle: #212531;
+  --ink: #eef0f6;
+  --muted: #a2a9b8;
+  --line: #2b2f3d;
+  --brand: #8b87ff;
+  --brand-ink: #0f1117;
+  --brand-soft: #262846;
+  --ok: #4ade80;
+  --ok-soft: #12301d;
+  --warn: #fbbf24;
+  --warn-soft: #3a2f10;
+  --bad: #f87171;
+  --bad-soft: #3a1717;
+}
+
+/* Gives Tailwind class names for the colours above: bg-canvas, text-muted, border-line... */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
