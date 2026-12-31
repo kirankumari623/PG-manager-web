@@ -253,3 +253,73 @@ export interface Receipt {
   };
   receivedBy: string | null;
 }
+
+// ---- Complaints, announcements, enquiries ----
+export type ComplaintStatus = "OPEN" | "IN_PROGRESS" | "RESOLVED" | "CLOSED";
+export type ComplaintPriority = "LOW" | "MEDIUM" | "HIGH";
+
+export interface Complaint {
+  id: string;
+  tenantId: string;
+  propertyId: string | null;
+  roomNumber: string | null;
+  category: string;
+  priority: ComplaintPriority;
+  title: string;
+  description: string;
+  status: ComplaintStatus;
+  resolutionNote: string | null;
+  resolvedAt: string | null;
+  createdAt: string;
+  tenant: { id: string; name: string; phone: string; email?: string | null };
+  property: { id: string; name: string } | null;
+}
+
+export interface ComplaintListItem extends Complaint {
+  _count: { comments: number };
+}
+
+export interface ComplaintComment {
+  id: string;
+  authorRole: Role;
+  body: string;
+  createdAt: string;
+  author: { name: string } | null;
+}
+
+export interface ComplaintDetail extends Complaint {
+  comments: ComplaintComment[];
+}
+
+export interface ComplaintCounts {
+  open: number;
+  inProgress: number;
+  resolved: number;
+  closed: number;
+}
+
+export interface Announcement {
+  id: string;
+  propertyId: string | null;
+  title: string;
+  body: string;
+  isPinned: boolean;
+  expiresOn: string | null;
+  emailedAt: string | null;
+  createdAt: string;
+  property: { id: string; name: string } | null;
+}
+
+export type EnquiryStatus = "NEW" | "CONTACTED" | "CLOSED";
+
+export interface Enquiry {
+  id: string;
+  propertyId: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  message: string | null;
+  status: EnquiryStatus;
+  createdAt: string;
+  property: { id: string; name: string };
+}

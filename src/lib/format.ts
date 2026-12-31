@@ -72,3 +72,14 @@ export function monthBounds(month: string) {
   const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
   return { from: `${month}-01`, to: `${month}-${String(last).padStart(2, "0")}` };
 }
+
+export const complaintStatusText: Record<string, string> = { OPEN: "Open", IN_PROGRESS: "In progress", RESOLVED: "Resolved", CLOSED: "Closed" };
+export const complaintTone: Record<string, Tone> = { OPEN: "bad", IN_PROGRESS: "warn", RESOLVED: "ok", CLOSED: "neutral" };
+export const priorityTone: Record<string, Tone> = { LOW: "neutral", MEDIUM: "warn", HIGH: "bad" };
+export const enquiryTone: Record<string, Tone> = { NEW: "brand", CONTACTED: "warn", CLOSED: "neutral" };
+
+// "2026-12-30T10:15:00.000Z" -> "30 Dec 2026, 3:45 pm"
+export function dateTimeText(value: string | null | undefined) {
+  if (!value) return "-";
+  return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: TZ }).format(new Date(value));
+}

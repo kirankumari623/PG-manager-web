@@ -19,10 +19,13 @@ const staffPages = [
   { href: "/tenants", label: "Tenants" },
   { href: "/bills", label: "Bills" },
   { href: "/payments", label: "Payments" },
+  { href: "/complaints", label: "Complaints" },
+  { href: "/announcements", label: "Announcements" },
+  { href: "/enquiries", label: "Enquiries" },
 ];
 const account = [{ href: "/account", label: "Account" }];
 // Shown greyed out so the plan is visible; they get real pages in the next rounds.
-const soon = ["Complaints"];
+const soon: string[] = [];
 
 const roleText: Record<Role, string> = { PLATFORM_ADMIN: "Platform admin", OWNER: "Owner", STAFF: "Staff", TENANT: "Tenant" };
 
